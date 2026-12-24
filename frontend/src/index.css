@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@import 'react-day-picker/style.css';
+
+.rdp-root {
+  --rdp-accent-color: var(--color-indigo-600);
+  --rdp-accent-background-color: var(--color-indigo-50);
+  --rdp-day-height: 2.25rem;
+  --rdp-day-width: 2.25rem;
+  --rdp-day_button-height: 2.125rem;
+  --rdp-day_button-width: 2.125rem;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}

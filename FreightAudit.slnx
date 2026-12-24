@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/FreightAudit.Api/FreightAudit.Api.csproj" />
+    <Project Path="backend/FreightAudit.Business/FreightAudit.Business.csproj" />
+    <Project Path="backend/FreightAudit.Data/FreightAudit.Data.csproj" />
+  </Folder>
+</Solution>
