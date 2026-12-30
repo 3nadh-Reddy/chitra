@@ -21,6 +21,8 @@ erDiagram
 
 `ToleranceSetting` holds the configurable thresholds (₹100 on amounts, 2% on weight).
 
+`0003_AuditTraceability.sql` added what the audit needs to be traceable: the contract version behind each finding, minimum freight, a `NeedsVerification` invoice status, extraction confidence and file hash on invoices, and disputed and accepted amounts on disputes (alongside the recovered amount).
+
 ## Design points
 
 - Contracts are versioned with `ValidFrom` and `ValidTo`, so an invoice can be checked against the rate valid on its shipment date.

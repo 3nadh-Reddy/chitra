@@ -49,6 +49,25 @@ if (app.Environment.IsDevelopment())
     DatabaseMigrator.Migrate(connectionString, app.Services.GetRequiredService<ILoggerFactory>());
 }
 
+// `-- import [workbook]` loads the sample data and exits without starting the web server.
+if (args is ["import", ..])
+{
+    if (!app.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Sample data can only be imported in Development.");
+    }
+
+    var workbook = args.Length > 1
+        ? Path.GetFullPath(args[1])
+        : Path.Combine(app.Environment.ContentRootPath, "..", "..", "sample-data", "freight-sample.xlsx");
+
+    using var scope = app.Services.CreateScope();
+    var added = await scope.ServiceProvider.GetRequiredService<SampleDataImporter>().ImportAsync(workbook, CancellationToken.None);
+    app.Logger.LogInformation("Sample data imported from {Workbook}: {Added} rows added", workbook, added);
+    await app.DisposeAsync();
+    return;
+}
+
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseExceptionHandler();
