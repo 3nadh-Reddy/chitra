@@ -43,7 +43,7 @@ export function DateRangePicker({
           aria-labelledby={`${id}-label ${id}-value`}
           className={controlClass(error)}
         >
-          <span id={`${id}-value`} className={text ? undefined : 'text-slate-400'}>{text ?? placeholder}</span>
+          <span id={`${id}-value`} className={text ? undefined : 'text-navy-400'}>{text ?? placeholder}</span>
           <span aria-hidden>📅</span>
         </PopoverButton>
         <PopoverPanel anchor="bottom start" className={`${panelClass} p-3`}>

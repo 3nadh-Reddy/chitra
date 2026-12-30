@@ -41,7 +41,7 @@ export function MultiSelect<V extends string | number>({
             placeholder={placeholder}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <ComboboxButton className="absolute inset-y-0 right-0 px-3 text-slate-400" aria-label={`Show ${label}`}>
+          <ComboboxButton className="absolute inset-y-0 right-0 px-3 text-navy-400" aria-label={`Show ${label}`}>
             ▾
           </ComboboxButton>
         </div>
@@ -49,10 +49,10 @@ export function MultiSelect<V extends string | number>({
           {matches.map((option) => (
             <ComboboxOption key={option.value} value={option.value} className={optionClass}>
               {option.label}
-              <span aria-hidden className="invisible text-indigo-600 group-data-selected:visible">✓</span>
+              <span aria-hidden className="invisible text-navy-700 group-data-selected:visible">✓</span>
             </ComboboxOption>
           ))}
-          {matches.length === 0 && <div className="px-3 py-1.5 text-sm text-slate-500">No matches</div>}
+          {matches.length === 0 && <div className="px-3 py-1.5 text-sm text-navy-500">No matches</div>}
         </ComboboxOptions>
       </Combobox>
 
@@ -61,14 +61,14 @@ export function MultiSelect<V extends string | number>({
           {selected.map((option) => (
             <li
               key={option.value}
-              className="flex items-center gap-1 rounded-full bg-indigo-50 py-0.5 pr-1 pl-2.5 text-xs text-indigo-700"
+              className="flex items-center gap-1 rounded-full bg-peri-200 py-0.5 pr-1 pl-2.5 text-xs text-navy-800"
             >
               {option.label}
               <button
                 type="button"
                 disabled={disabled}
                 aria-label={`Remove ${option.label}`}
-                className="rounded-full px-1 hover:bg-indigo-100"
+                className="rounded-full px-1 hover:bg-peri-300"
                 onClick={() => onChange(value.filter((item) => item !== option.value))}
               >
                 ×

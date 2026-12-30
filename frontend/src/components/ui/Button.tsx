@@ -2,10 +2,12 @@ import clsx from 'clsx'
 import type { ButtonHTMLAttributes } from 'react'
 
 const variants = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
-  secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100',
+  primary: 'bg-navy-700 text-white hover:bg-navy-800',
+  accent: 'bg-brand-500 text-white hover:bg-brand-600',
+  soft: 'bg-peri-200 text-navy-800 hover:bg-peri-300',
+  secondary: 'border border-navy-200 bg-cream-50 text-navy-800 hover:bg-cream-100',
   danger: 'bg-red-600 text-white hover:bg-red-700',
-  ghost: 'text-slate-600 hover:bg-slate-100',
+  ghost: 'text-navy-600 hover:bg-peri-100',
 }
 
 const sizes = {
@@ -36,8 +38,8 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500',
+        'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-500',
         'disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         sizes[size],
