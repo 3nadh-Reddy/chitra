@@ -10,6 +10,7 @@ interface DropdownProps<V extends string | number> extends ControlProps {
 
 export function Dropdown<V extends string | number>({
   label,
+  hideLabel,
   error,
   disabled,
   placeholder = 'Select…',
@@ -21,17 +22,17 @@ export function Dropdown<V extends string | number>({
 
   return (
     <Field disabled={disabled}>
-      <Label className={labelClass}>{label}</Label>
+      <Label className={hideLabel ? 'sr-only' : labelClass}>{label}</Label>
       <Listbox value={value} onChange={(next) => next !== null && onChange(next)}>
         <ListboxButton className={controlClass(error)}>
-          <span className={selected ? undefined : 'text-slate-400'}>{selected?.label ?? placeholder}</span>
-          <span aria-hidden className="text-slate-400">▾</span>
+          <span className={selected ? undefined : 'text-navy-400'}>{selected?.label ?? placeholder}</span>
+          <span aria-hidden className="text-navy-400">▾</span>
         </ListboxButton>
         <ListboxOptions anchor="bottom start" className={`${panelClass} w-(--button-width) p-1`}>
           {options.map((option) => (
             <ListboxOption key={option.value} value={option.value} className={optionClass}>
               {option.label}
-              <span aria-hidden className="invisible text-indigo-600 group-data-selected:visible">✓</span>
+              <span aria-hidden className="invisible text-navy-700 group-data-selected:visible">✓</span>
             </ListboxOption>
           ))}
         </ListboxOptions>

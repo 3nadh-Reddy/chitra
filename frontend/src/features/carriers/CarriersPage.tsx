@@ -54,9 +54,9 @@ export function CarriersPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-semibold">Carriers</h1>
+      <h1 className="text-3xl font-bold">Carriers</h1>
 
-      <form onSubmit={submit} className="rounded-lg border border-slate-200 bg-white p-4">
+      <form onSubmit={submit} className="rounded-2xl border border-navy-100 bg-cream-50 shadow-card p-4">
         <div className="grid items-start gap-4 sm:grid-cols-2">
           {fields.map(({ key, label }) => (
             <TextInput
@@ -85,12 +85,12 @@ export function CarriersPage() {
           Could not load carriers: {loadError}
         </p>
       )}
-      {!carriers && !loadError && <p className="text-sm text-slate-500">Loading…</p>}
-      {carriers?.length === 0 && <p className="text-sm text-slate-500">No carriers yet.</p>}
+      {!carriers && !loadError && <p className="text-sm text-navy-500">Loading…</p>}
+      {carriers?.length === 0 && <p className="text-sm text-navy-500">No carriers yet.</p>}
       {carriers && carriers.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-navy-100 bg-cream-50 shadow-card">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-100 text-slate-600">
+            <thead className="bg-peri-100 text-navy-700">
               <tr>
                 {['Code', 'Name', 'Email', 'GSTIN'].map((heading) => (
                   <th key={heading} className="px-4 py-2 font-medium">
@@ -99,7 +99,7 @@ export function CarriersPage() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-navy-100">
               {carriers.map((carrier) => (
                 <tr key={carrier.id}>
                   <td className="px-4 py-2 font-medium">{carrier.code}</td>

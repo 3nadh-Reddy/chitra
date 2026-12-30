@@ -6,6 +6,8 @@ export interface Option<V extends string | number = string> {
 /** Props shared by the form controls. */
 export interface ControlProps {
   label: string
+  /** Keep the label for screen readers only. */
+  hideLabel?: boolean
   error?: string
   disabled?: boolean
   placeholder?: string

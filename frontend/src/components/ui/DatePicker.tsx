@@ -39,7 +39,7 @@ export function DatePicker({
           aria-labelledby={`${id}-label ${id}-value`}
           className={controlClass(error)}
         >
-          <span id={`${id}-value`} className={value ? undefined : 'text-slate-400'}>
+          <span id={`${id}-value`} className={value ? undefined : 'text-navy-400'}>
             {value ? format(value, 'dd MMM yyyy') : placeholder}
           </span>
           <span aria-hidden>📅</span>
